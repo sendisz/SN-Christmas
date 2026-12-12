@@ -1,0 +1,43 @@
+# Example SN-Christmas gift.
+# This file is copied only when plugins/SN-Christmas/gifts/christmas-crate.yml
+# does not exist, so your changes will never be overwritten.
+
+custom-item:
+  enabled: true
+  material: CHEST
+  amount: 1
+  name: '&#F7DC6F&lChristmas Crate'
+  lore:
+    - '&8Limited Christmas Gift'
+    - ''
+    - '&7Contains one randomly selected reward.'
+    - '&7Come back every day for another present!'
+  # Change this value to match your resource pack, or use 0 for a vanilla item.
+  custom-model-data: 10001
+  glow: true
+  unbreakable: false
+  item-flags:
+    - HIDE_ATTRIBUTES
+
+item-functions:
+  can-be-claimed: true
+  # Cooldown is measured in minutes. 1440 minutes = 24 hours.
+  cooldown: 1440
+  # Center slot of the default 27-slot gifts GUI.
+  slot: 13
+
+item-rewards:
+  # One reward is selected using the weights below.
+  max-rewards: 1
+  1-reward:
+    chance: 50.0
+    command: 'give %player% iron_ingot 16'
+  2-reward:
+    chance: 30.0
+    command: 'give %player% gold_ingot 8'
+  3-reward:
+    chance: 15.0
+    command: 'give %player% diamond 3'
+  4-reward:
+    chance: 5.0
+    command: 'give %player% golden_apple 2'
