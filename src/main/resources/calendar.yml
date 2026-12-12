@@ -1,0 +1,90 @@
+# Reward commands run as console. Available placeholders: %player%, %day%.
+# You may use either reward-command (one command) or reward-commands (a list).
+# These slots form a centered 5x5 calendar when calendar-gui.center-days is false.
+# With center-days enabled, the plugin calculates a balanced layout automatically.
+#
+# To design every day separately, set calendar-gui.use-default-values to false
+# and add already-taken, available and not-available item sections below a day.
+# Those sections support material, amount, name/title, lore, custom-model-data,
+# glow, unbreakable, player-head, item-flags and enchantments.
+
+calendar-days:
+  day-1:
+    slot: 11
+    reward-commands: ['give %player% diamond 1']
+  day-2:
+    slot: 12
+    reward-commands: ['give %player% diamond 1']
+  day-3:
+    slot: 13
+    reward-commands: ['give %player% diamond 1']
+  day-4:
+    slot: 14
+    reward-commands: ['give %player% diamond 1']
+  day-5:
+    slot: 15
+    reward-commands: ['give %player% diamond 1']
+  day-6:
+    slot: 20
+    reward-commands: ['give %player% diamond 1']
+  day-7:
+    slot: 21
+    reward-commands: ['give %player% diamond 1']
+  day-8:
+    slot: 22
+    reward-commands: ['give %player% diamond 1']
+  day-9:
+    slot: 23
+    reward-commands: ['give %player% diamond 1']
+  day-10:
+    slot: 24
+    reward-commands: ['give %player% diamond 2']
+  day-11:
+    slot: 29
+    reward-commands: ['give %player% diamond 1']
+  day-12:
+    slot: 30
+    reward-commands: ['give %player% diamond 1']
+  day-13:
+    slot: 31
+    reward-commands: ['give %player% diamond 1']
+  day-14:
+    slot: 32
+    reward-commands: ['give %player% diamond 1']
+  day-15:
+    slot: 33
+    reward-commands: ['give %player% diamond 2']
+  day-16:
+    slot: 38
+    reward-commands: ['give %player% diamond 1']
+  day-17:
+    slot: 39
+    reward-commands: ['give %player% diamond 1']
+  day-18:
+    slot: 40
+    reward-commands: ['give %player% diamond 1']
+  day-19:
+    slot: 41
+    reward-commands: ['give %player% diamond 1']
+  day-20:
+    slot: 42
+    reward-commands: ['give %player% diamond 2']
+  day-21:
+    slot: 47
+    reward-commands: ['give %player% diamond 1']
+  day-22:
+    slot: 48
+    reward-commands: ['give %player% diamond 1']
+  day-23:
+    slot: 49
+    reward-commands: ['give %player% diamond 2']
+  day-24:
+    slot: 50
+    reward-commands:
+      - 'give %player% diamond 3'
+      - 'give %player% experience_bottle 8'
+  day-25:
+    slot: 51
+    reward-commands:
+      - 'give %player% diamond 5'
+      - 'give %player% golden_apple 2'

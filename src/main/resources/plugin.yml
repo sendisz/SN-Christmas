@@ -1,0 +1,20 @@
+name: SN-Christmas
+version: '${project.version}'
+main: me.sendisz.snchristmas.SNChristmas
+api-version: 1.19
+authors: [ sendisz ]
+description: Configurable Advent Calendar, Christmas gifts and animated lights.
+
+commands:
+  sn-christmas:
+    aliases: [christmas]
+    description: Main SN-Christmas command
+    usage: /christmas help
+
+permissions:
+  sn-christmas.admin:
+    description: Access to every SN-Christmas management command.
+    default: op
+  sn-christmas.calendar:
+    description: Access to the calendar when permission mode is enabled.
+    default: true

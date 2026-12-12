@@ -1,0 +1,249 @@
+# SN-Christmas configuration
+# Colors support legacy & codes and hex colors in either &#RRGGBB or #RRGGBB format.
+
+prefix: '&#58D68D&lCHRISTMAS &8» &f'
+
+updater:
+  enabled: true
+  notify-admins-on-join: true
+  # Admin joins share the last check until this cache expires.
+  cache-minutes: 30
+  # Override with a public plain-text version URL if you publish versions elsewhere.
+  version-url: 'https://api.spigotmc.org/legacy/update.php?resource=121114'
+  resource-url: 'https://www.spigotmc.org/resources/sn-christmas-1-19-1-21.121114/'
+
+#---------------------------------------------------------------------------#
+# Advent calendar
+#---------------------------------------------------------------------------#
+calendar-enabled: true
+calendar-with-permission: false
+access-previous-rewards: false
+# When access-previous-rewards is enabled, 0 allows all missed days.
+catch-up-window-days: 0
+# One qualifying claim per actual calendar date (server event timezone).
+# Bonuses trigger at these exact streak lengths. A missed date starts a new run.
+streak-rewards:
+  enabled: false
+  milestones:
+    '3': ['give %player% emerald 2']
+    '7': ['give %player% diamond 3']
+calendar-commands:
+  - 'calendar'
+
+calendar-settings:
+  # Set year to 0 to use the current year.
+  year: 0
+  month: 12
+  days: 25
+  timezone: 'Europe/Vilnius'
+  allow-early-claims: false
+  allow-after-season: false
+
+calendar-gui:
+  title: '&#58D68D&l✦ &#F7DC6FAdvent Calendar &#58D68D&l✦'
+  slots: 54
+  randomize-items: false
+  # Automatically arrange every day in a balanced grid in the middle of the GUI.
+  # Disable this to use the individual slots from calendar.yml instead.
+  center-days: true
+  items-per-row: 5
+  use-default-values: true
+  fill-item:
+    material: BLACK_STAINED_GLASS_PANE
+    name: ' '
+    custom-model-data: 0
+
+# These designs are used when calendar-gui.use-default-values is true.
+# Every item section supports: material/item, amount, name/title, lore,
+# custom-model-data, glow, unbreakable, player-head, item-flags and enchantments.
+calendar-items:
+  already-taken:
+    material: LIME_DYE
+    name: '&#82E0AA&l✓ Day %day% claimed'
+    lore:
+      - '&8Advent Calendar'
+      - ''
+      - '&7You already collected this present.'
+    glow: false
+    custom-model-data: 0
+    item-flags: [HIDE_ATTRIBUTES]
+  available:
+    material: CHEST_MINECART
+    name: '&#F7DC6F&l★ Day %day% present'
+    lore:
+      - '&8Advent Calendar'
+      - ''
+      - '&#58D68DClick to unwrap your reward!'
+    glow: true
+    custom-model-data: 0
+    item-flags: [HIDE_ATTRIBUTES]
+  not-available:
+    material: RED_DYE
+    name: '&#EC7063&l✖ Day %day% locked'
+    lore:
+      - '&8Advent Calendar'
+      - ''
+      - '&7Come back when this day arrives.'
+    glow: false
+    custom-model-data: 0
+    item-flags: [HIDE_ATTRIBUTES]
+
+#---------------------------------------------------------------------------#
+# Christmas lights
+#---------------------------------------------------------------------------#
+christmas-lights: true
+changing-interval: 5
+garland-blocks:
+  - GREEN_STAINED_GLASS
+  - LIME_STAINED_GLASS
+  - RED_STAINED_GLASS
+  - YELLOW_STAINED_GLASS
+  - GLOWSTONE
+
+editor-item:
+  slot: 3
+  material: BLAZE_ROD
+  name: '&#F7DC6F&lLight Editor'
+  lore:
+    - '&8Christmas Lights'
+    - ''
+    - '&#58D68DRight-click &7a block to add it.'
+    - '&#EC7063Left-click &7a block to remove it.'
+  glow: true
+  custom-model-data: 0
+  item-flags: [HIDE_ATTRIBUTES]
+
+teleporter:
+  slot: 5
+  material: COMPASS
+  name: '&#5DADE2&lLight Teleporter'
+  lore:
+    - '&8Christmas Lights'
+    - ''
+    - '&7Click to browse every saved light.'
+  glow: true
+  custom-model-data: 0
+  item-flags: [HIDE_ATTRIBUTES]
+
+teleporter-gui:
+  size: 54
+  title: '&#5DADE2&lLight Teleporter &8• &f%page%/%pages%'
+  items:
+    location:
+      material: RED_STAINED_GLASS_PANE
+      name: '&#F7DC6F&lLight #%number%'
+      lore:
+        - '&8Saved Light'
+        - ''
+        - '&7World: &#5DADE2%world%'
+        - '&7Coordinates: &#5DADE2%x%, %y%, %z%'
+        - ''
+        - '&#58D68DClick to teleport'
+      custom-model-data: 0
+    previous:
+      material: ARROW
+      name: '&#5DADE2&l← Previous page'
+      custom-model-data: 0
+    next:
+      material: ARROW
+      name: '&#5DADE2&lNext page →'
+      custom-model-data: 0
+
+#---------------------------------------------------------------------------#
+# Christmas gifts
+#---------------------------------------------------------------------------#
+gifts-enabled: true
+gift-commands:
+  - 'gifts'
+
+# Creates gifts/christmas-crate.yml when it does not already exist.
+# The example is fully editable and is never overwritten after creation.
+example-gift:
+  create-on-first-start: true
+
+# Values written into newly-created gift files by /christmas creategift.
+gift-creation-defaults:
+  can-be-claimed: true
+  cooldown-minutes: 1440
+  slot: 0
+  max-rewards: 1
+  rewards:
+    standard:
+      chance: 100.0
+      command: 'give %player% diamond 5'
+
+gift-gui:
+  title: '&#EC7063&l✦ &#F7DC6FChristmas Gifts &#EC7063&l✦'
+  size: 27
+  fill-item:
+    material: RED_STAINED_GLASS_PANE
+    name: ' '
+    custom-model-data: 0
+  gift-lore:
+    - ''
+    - '&7Next claim: &#F7DC6F%cooldown%'
+    - ''
+    - '&#58D68DClick to claim'
+  gift-available: '&#58D68Davailable now'
+  gift-not-availabe-lore:
+    - ''
+    - '&#EC7063This gift is currently disabled.'
+
+#---------------------------------------------------------------------------#
+# Admin management GUI
+#---------------------------------------------------------------------------#
+management-gui:
+  title: '&#58D68D&lChristmas Management'
+  size: 45
+  status:
+    enabled: '&#58D68DEnabled'
+    disabled: '&#EC7063Disabled'
+  fill-item:
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+  buttons:
+    edit-gifts:
+      slot: 22
+      material: WRITABLE_BOOK
+      name: '&#F7DC6F&lEdit Gifts'
+      lore: ['&7Edit icons, cooldowns, commands and weights.']
+    calendar:
+      slot: 10
+      material: CHEST_MINECART
+      name: '&#F7DC6F&lPreview Calendar'
+      lore: ['&7Status: %calendar_status%', '', '&#58D68DClick to preview']
+      glow: true
+    gifts:
+      slot: 12
+      material: CHEST
+      name: '&#EC7063&lPreview Gifts'
+      lore: ['&7Status: %gifts_status%', '&7Loaded gifts: &#F7DC6F%gift_count%', '', '&#58D68DClick to preview']
+    editor:
+      slot: 14
+      material: BLAZE_ROD
+      name: '&#5DADE2&lLight Editor'
+      lore: ['&7Saved lights: &#F7DC6F%light_count%', '', '&#58D68DClick to enter editor mode']
+    reload:
+      slot: 16
+      material: SUNFLOWER
+      name: '&#F7DC6F&lReload Plugin'
+      lore: ['&7Reload configuration, language,', '&7calendar and gift files.', '', '&#58D68DClick to reload']
+    toggle-calendar:
+      slot: 29
+      material: CLOCK
+      name: '&#F7DC6F&lToggle Calendar'
+      lore: ['&7Current: %calendar_status%', '', '&#58D68DClick to toggle']
+    toggle-gifts:
+      slot: 31
+      material: PAPER
+      name: '&#EC7063&lToggle Gifts'
+      lore: ['&7Current: %gifts_status%', '', '&#58D68DClick to toggle']
+    toggle-lights:
+      slot: 33
+      material: REDSTONE_LAMP
+      name: '&#5DADE2&lToggle Lights'
+      lore: ['&7Current: %lights_status%', '', '&#58D68DClick to toggle']
+    close:
+      slot: 40
+      material: BARRIER
+      name: '&#EC7063&lClose'
